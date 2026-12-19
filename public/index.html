@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent 作品志</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="manifest.js"></script><script defer src="projects.js"></script><script defer src="collection.js"></script>
+<script defer src="evidence.js"></script><script defer src="works-index.js"></script><script defer src="tech-index.js"></script><script defer src="routes.js"></script><script defer src="fresh.js"></script><script defer src="edition7.js"></script><script defer src="demo-index.js"></script><script defer src="edition9.js"></script><script defer src="demo-ui.js"></script><script defer src="release7.js"></script><script defer src="edition11.js"></script><script defer src="edition10.js"></script><script defer src="lab10.js"></script><script defer src="field-guide.js"></script>
+<script defer src="sources.js"></script><script defer src="feed.js"></script><script defer src="exhibits.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<aside id="sidebar">
+  <a class="brand" href="#classic-638230"><b>A</b>Agent 作品志</a>
+  <label class="search"><input id="filter" type="search" placeholder="搜索作品或技术" aria-label="搜索作品或技术"><kbd> / </kbd></label>
+  <div id="switch"><button data-section="作品">作品 75</button><button data-section="经典">经典 40</button><button data-section="技术">技术 75</button></div>
+  <div class="rankNav"><button id="ranking">GitHub 榜单</button><button id="gaps">缺图清单</button></div><button id="claudeIndex" onclick="claudeIndex11()">Claude Code · 新增 5 项</button><button id="labIndex" onclick="labIndex10()">往期技术 · 10 + 3 + 2</button><button id="agentDemos">▶ Agent 演示 · 10 项</button><button id="roadmap">技术路线与使用说明 ↗</button>
+  <div class="nav-scroll">
+    <div class="heading" id="catalogTitle">作品目录</div><nav id="catalog"></nav>
+    <div id="classics"><div class="heading">往期经典 · 4 组 × 5 件</div><nav id="curated"></nav></div>
+    <details id="archive"><summary>本地样例与进阶工作流</summary>
+      <div class="heading">进阶工作流</div><nav><button id="recipes">Agent 技术路线 <small>9 条</small></button></nav>
+      <div class="heading">本地创作</div><nav id="creative"></nav>
+      <div class="heading">本地工具</div><nav id="tech"></nav>
+    </details>
+  </div>
+  <div class="heading daily-heading">每日发现</div>
+  <nav id="dailyNav"><button data-list="作品">新作品</button><button data-list="技术">技术发布</button><button data-list="工作流">公开工作流</button><button data-list="收藏">我的收藏</button></nav>
+  <button id="refresh" title="立即检查更新">↻　检查更新</button><small id="status" role="status"></small>
+</aside>
+<div class="shell">
+<header><button id="menu" aria-label="项目菜单">☰</button><span id="crumb"></span><div class="grow"></div><button id="favorite">☆ 收藏</button><button id="theme">☾ 深夜模式</button></header>
+<div class="layout">
+<main>
+  <div class="line"><h1 id="title"></h1><div class="grow"></div><button id="prev" aria-label="上一件">←</button><button id="next" aria-label="下一件">→</button></div>
+  <p id="desc"></p>
+  <div id="stage">
+    <div id="publicMedia" hidden></div>
+    <img id="feature" alt="" hidden>
+    <video id="movie" playsinline controls preload="metadata" hidden></video>
+    <canvas id="canvas" width="1200" height="675" hidden></canvas>
+    <button id="play" aria-label="播放动态演示" hidden>▶</button>
+  </div>
+  <div id="strip"></div>
+  <div class="line below"><span id="caption"></span><div class="grow"></div><button id="primary" class="primary"></button></div>
+  <section id="method"></section>
+  <section id="related"><div class="line"><h2>每日发现</h2><div class="grow"></div><button data-list="作品">查看新作品 ↗</button></div><div id="headlines"></div></section>
+</main>
+<section class="inspector">
+  <h2 id="inspectorTitle">制作工作流</h2>
+  <h3>工具与技术</h3><div id="stack"></div>
+  <h3>运行环境与网络</h3><p id="env"></p>
+  <h3>执行命令</h3><pre id="commands"></pre>
+  <h3>制作方法</h3><p id="steps"></p>
+  <details><summary>交付验收</summary><p id="accept"></p></details>
+  <div id="files"></div>
+  <div class="dock"><button id="reference" hidden></button><button id="preview">查看完整提示词 ↗</button><button id="copy" class="primary"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>　复制给 Agent</button></div>
+</section>
+</div>
+</div>
+<dialog id="panel"><div class="line"><h2 id="dialogTitle"></h2><div class="grow"></div><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

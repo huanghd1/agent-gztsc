@@ -1,0 +1,21 @@
+﻿流程,文件,类型,来源发布日期（社区按 UTC 发帖日期，非拍摄日期）,说明,来源页,原图
+语音对话 · 从需求到补丁,edition11/main0.png,官方发布配图,2026-12-15,语音会话中的追问与结束通话入口,https://claude.com/changelog/voice-conversations-in-claude-code,https://assets.claude.com/1ea85fa4b321b4534a622c4eb455cd9cdc0c99d9.png
+语音对话 · 从需求到补丁,edition11/snap-114362-0.png,社区实拍截图,2026-12-06,听写对照 · 录音控件与停止按钮,https://github.com/anthropics/claude-code/issues/114362,https://github.com/user-attachments/assets/39c37c1e-ef68-4368-a17a-d2a1cc86f969
+语音对话 · 从需求到补丁,edition11/snap-114362-1.png,社区实拍截图,2026-12-06,听写对照 · 按钮状态变化，非连续通话界面,https://github.com/anthropics/claude-code/issues/114362,https://github.com/user-attachments/assets/8fa5b52c-b475-4153-9011-b4a57b6a0ef7
+需求访谈 · 计划模式与验收契约,edition11/snap-115595-1.png,社区实拍截图,2026-12-08,终端内的交互式选择与自定义输入,https://github.com/anthropics/claude-code/issues/115595,https://github.com/user-attachments/assets/b9b309e8-7502-4984-8822-9f6db73c8eca
+需求访谈 · 计划模式与验收契约,edition11/snap-114197-1.png,社区实拍截图,2026-12-05,桌面对话的选项面板,https://github.com/anthropics/claude-code/issues/114197,https://github.com/user-attachments/assets/629e187a-41bd-4edb-8d0a-a91a15425232
+需求访谈 · 计划模式与验收契约,edition11/snap-114197-2.png,社区实拍截图,2026-12-05,桌面端多项选择示例,https://github.com/anthropics/claude-code/issues/114197,https://github.com/user-attachments/assets/58699af1-2e03-4706-bab3-432f1cec4c03
+需求访谈 · 计划模式与验收契约,edition11/snap-113851-0.png,社区实拍截图,2026-12-03,问题列表与选择项,https://github.com/anthropics/claude-code/issues/113851,https://github.com/user-attachments/assets/4dd50e9e-1fdb-44f7-9d27-71c724f299af
+需求访谈 · 计划模式与验收契约,edition11/snap-113851-1.png,社区实拍截图,2026-12-03,问答中断时的文本回退示例,https://github.com/anthropics/claude-code/issues/113851,https://github.com/user-attachments/assets/13a62dcb-96be-4358-be76-3920c7c43613
+VS Code · 从终端失败到回归测试,edition11/main2.png,官方发布配图,2026-12-13,从对话查询构建失败与关联文件,https://claude.com/changelog/vs-code-reads-terminal-and-tabs,https://assets.claude.com/de521a73817aa092ac7eed5e1c55b39c40cb39ef.png
+VS Code · 从终端失败到回归测试,edition11/vs1.jpeg,官方文档截图,拍摄日期未公布,VS Code 内的代码与对话并排布局,https://code.claude.com/docs/en/vs-code,https://mintcdn.com/claude-code/ixJJjRL6jU0loJl0/images/vs-code-extension-interface.jpg
+VS Code · 从终端失败到回归测试,edition11/vs0.png,官方文档截图,拍摄日期未公布,编辑器中的 Claude 入口,https://code.claude.com/docs/en/vs-code,https://mintcdn.com/claude-code/ixJJjRL6jU0loJl0/images/vs-code-editor-icon.png
+VS Code · 从终端失败到回归测试,edition11/snap-114225-0.png,社区实拍截图,2026-12-05,工作区信任提示，核查将加载的项目配置,https://github.com/anthropics/claude-code/issues/114225,https://github.com/user-attachments/assets/092f1484-84fb-4a9a-9ee7-91fccc5f7383
+VS Code · 从终端失败到回归测试,edition11/snap-114225-1.png,社区实拍截图,2026-12-05,未信任目录时的配置提示,https://github.com/anthropics/claude-code/issues/114225,https://github.com/user-attachments/assets/b3b076e0-c5b5-444a-b4ca-247a256bf52a
+MCP · 连接器与构建事件订阅,edition11/main4.png,官方发布配图,2026-12-03,账号连接器配置入口，不能据此判断本地事件订阅成功,https://claude.com/changelog/add-connectors-from-your-terminal,https://assets.claude.com/f13731cf6353b6ca28412bb0ac6abf1b0d89af40.png
+MCP · 连接器与构建事件订阅,edition11/snap-113964-0.png,社区实拍截图,2026-12-04,VS Code 的 MCP 配置错误案例，展示作用域和错误信息,https://github.com/anthropics/claude-code/issues/113964,https://github.com/user-attachments/assets/7a156552-fffc-4821-b7e4-561ff8c0eb9d
+会话接力 · 断点恢复与方案分叉,edition11/snap-117762-0.png,社区实拍截图,2026-12-16,VS Code 里的本地与云端会话检索,https://github.com/anthropics/claude-code/issues/117762,https://github.com/user-attachments/assets/04ca6123-4103-4418-aed1-7bbb1cde2fa6
+会话接力 · 断点恢复与方案分叉,edition11/snap-117893-0.png,社区实拍截图,2026-12-16,会话活动状态辨识问题，红色标记来自发帖人,https://github.com/anthropics/claude-code/issues/117893,https://github.com/user-attachments/assets/7bb0227d-5cce-41ad-88b5-35283362ae38
+会话接力 · 断点恢复与方案分叉,edition11/snap-117370-2.png,社区实拍截图,2026-12-15,桌面端会话列表，便于区分命名会话,https://github.com/anthropics/claude-code/issues/117370,https://github.com/user-attachments/assets/5c418fda-d839-4552-993f-f138333e4323
+会话接力 · 断点恢复与方案分叉,edition11/snap-116904-1.png,社区实拍截图,2026-12-13,远程会话的名称入口,https://github.com/anthropics/claude-code/issues/116904,https://github.com/user-attachments/assets/11e02525-28a6-4699-9858-9090c9a7dc98
+会话接力 · 断点恢复与方案分叉,edition11/snap-114231-0.webp,社区实拍截图,2026-12-05,远程子任务的中间进度显示差异,https://github.com/anthropics/claude-code/issues/114231,https://github.com/user-attachments/assets/652edfc6-8609-4d55-bdf8-d9d87c3919e2
