@@ -5,7 +5,8 @@ const newTech=techExamples.map(([id,name,type,author,stack,desc,process,goal,env
 const classics7=edition7.filter(p=>p.classic);
 const allWorks=[...edition9,...additions.filter(p=>!p.technical),...newWorks];
 const allTech=[...edition11,...edition10,...edition7.filter(p=>p.technical),...additions.filter(p=>p.technical),...newTech];
-const fieldGuide=[...classics7,...allWorks,...allTech];
+const todayGroups=[highlights('作品',allWorks),highlights('经典',classics7),highlights('技术',allTech)];
+const fieldGuide=[...dailyNew,...classics7,...allWorks,...allTech];
 const moving=new Set([...edition10.flatMap(p=>p.animated),...animatedOriginals,...edition7.flatMap(p=>p.animated),...additions.flatMap(p=>p.animated)]);
 
 let section='作品';
@@ -43,25 +44,26 @@ function isMotion(src){return /\.(mp4|gif|webm)$/i.test(src)||moving.has(src)}
 function filterPublic(query){
   const target=$('#catalog');
   const rows=section==='经典'?classics7:section==='作品'?allWorks:allTech;
-  const visible=query?fieldGuide.filter(p=>[p.name,p.type,p.author,p.stack,p.goal,p.desc,p.process,p.lesson,p.repo,p.version,p.pyver].join(' ').toLowerCase().includes(query)):rows;
+  const daily=todayGroups[kinds.indexOf(section)];
+  const visible=query?fieldGuide.filter(p=>[p.name,p.type,p.author,p.stack,p.goal,p.desc,p.process,p.lesson,p.repo,p.version,p.pyver].join(' ').toLowerCase().includes(query)):[...daily,...rows.filter(p=>!daily.includes(p))];
   target.replaceChildren(...visible.map(p=>{
     const b=btn(p.name,()=>go(p),item===p?'current':'');
-    if(!query&&section==='作品'&&p===edition9[0])target.append(el('div','本期精选 · 15','heading'));
-    if(!query&&section==='作品'&&p===allWorks[15])target.append(el('div','往期作品 · 60','heading'));
-    if(!query&&section==='技术'){
+    if(!query&&p===daily[0])target.append(el('div','每日精选 · 5','heading'));
+    if(!query&&p===visible[5])target.append(el('div','全部馆藏','heading'));
+    if(!query&&section==='技术'&&!daily.includes(p)){
       if(p===edition11[0])target.append(el('div','Claude Code · 新增 5','heading'));
       const i=edition10.indexOf(p);
       if([0,10,13].includes(i))target.append(el('div',['Agent 工作流 · 10','GitHub 项目 · 3','社区实战 · 2'][[0,10,13].indexOf(i)],'heading'));
       if(p===allTech[20])target.append(el('div','往期 Agent · 15','heading'));
     }
-    if(!query&&section==='技术'&&p===additions.find(x=>x.technical))target.append(el('div','往期技术 · 40','heading'));
+    if(!query&&section==='技术'&&!daily.includes(p)&&p===additions.find(x=>x.technical))target.append(el('div','往期技术 · 40','heading'));
     b.title=p.author+' / '+p.stack;
     if(item===p)b.setAttribute('aria-current','page');
     return b;
   }));
   if(query.includes('破甲'))target.append(btn('“破甲”与普通插件的区别',roadmap));
   else if(!visible.length)target.append(el('small','无匹配项目，试试工具名'));
-  $('#catalogTitle').textContent=query?'搜索结果 · '+visible.length:section==='经典'?'经典美术 · 新增 20':section==='作品'?'作品选集 · 75':'技术 · 75 项';
+  $('#catalogTitle').textContent=query?'搜索结果 · '+visible.length:section+' · '+(visible.length+(section==='经典'?20:0))+' 项';
   for(const b of document.querySelectorAll('[data-section]'))b.setAttribute('aria-pressed',String(section===b.dataset.section));
 }
 function renderAsset(src,title,click){
@@ -71,8 +73,8 @@ function renderAsset(src,title,click){
     movie.src=src;movie.ariaLabel=title;
     return movie;
   }
-  const img=el('img');img.src=src;img.alt=title;
-  if(click){
+  const img=localImg(el('img'),src,click==='thumb');img.alt=title;
+  if(typeof click==="function"){
     const button=btn('',click,'photo-button');button.append(img);button.ariaLabel='放大 '+title;
     return button;
   }
@@ -115,13 +117,21 @@ function showPublic(p){
   $('#play').hidden=true;
   $('#publicMedia').hidden=false;
   $('#publicMedia').replaceChildren(files.length?renderAsset(files[0][0],p.name,()=>browseProof(p,0)):caseCard(p));
+  const active=$('#publicMedia video');
+  if(active){
+    const still=files.find(([s])=>!isMotion(s));
+    if(still){
+      active.poster=smallImage(still[0]);
+      active.onerror=()=>active.replaceWith(renderAsset(still[0],p.name,()=>browseProof(p,files.indexOf(still))));
+    }
+  }
   $('#stage').classList.toggle('doc',p.technical);
   const strip=$('#strip');strip.replaceChildren();strip.hidden=files.length<=1;
   if(!strip.hidden)files.forEach(([path],i)=>{
     const b=btn('',()=>browseProof(p,i));
     b.ariaLabel=p.name+' · '+(i+1);
     if(isMotion(path))b.textContent=p.technical?'▶ 操作演示':'▶ 作品动态';
-    else b.append(renderAsset(path,b.ariaLabel));
+    else b.append(renderAsset(path,b.ariaLabel,"thumb"));
     strip.append(b);
   });
   $('#caption').textContent=p.author+' · '+files.length+' 份原始资料';
@@ -193,6 +203,7 @@ function displayAddition(p){
     primary.onclick=()=>checkLab(p);
     return;
   }
+  if(p.edition===12){primary.textContent='原作与资料 ↗';primary.onclick=()=>link(original,p.source,false).click();return}
   if(p.edition===9){
     primary.textContent=p.animated.length?'▶ 放大本地演示':'查看原作资料 ↗';
     primary.onclick=()=>p.animated.length?browseProof(p,0):link(original,p.source,false).click();
@@ -255,4 +266,3 @@ function gaps(){
     content.append(b);
   }
 }
-

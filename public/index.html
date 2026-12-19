@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agent 作品志</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1797684507130">
 <script defer src="manifest.js"></script><script defer src="projects.js"></script><script defer src="collection.js"></script>
-<script defer src="evidence.js"></script><script defer src="works-index.js"></script><script defer src="tech-index.js"></script><script defer src="routes.js"></script><script defer src="fresh.js"></script><script defer src="edition7.js"></script><script defer src="demo-index.js"></script><script defer src="edition9.js"></script><script defer src="demo-ui.js"></script><script defer src="release7.js"></script><script defer src="edition11.js"></script><script defer src="edition10.js"></script><script defer src="lab10.js"></script><script defer src="field-guide.js"></script>
-<script defer src="sources.js"></script><script defer src="feed.js"></script><script defer src="exhibits.js"></script><script defer src="app.js"></script>
+<script defer src="evidence.js"></script><script defer src="works-index.js"></script><script defer src="tech-index.js"></script><script defer src="routes.js"></script><script defer src="fresh.js"></script><script defer src="edition7.js"></script><script defer src="demo-index.js"></script><script defer src="edition9.js"></script><script defer src="demo-ui.js"></script><script defer src="release7.js"></script><script defer src="edition11.js"></script><script defer src="edition10.js"></script><script defer src="lab10.js"></script><script defer src="mobile.js"></script><script defer src="today.js?v=1797684507130"></script><script defer src="slate.js?v=1797684507130"></script><script defer src="field-guide.js?v=1797684507130"></script>
+<script defer src="sources.js"></script><script defer src="feed.js"></script><script defer src="exhibits.js"></script><script defer src="app.js?v=1797684507130"></script>
 </head>
 <body>
 <aside id="sidebar">
-  <a class="brand" href="#classic-638230"><b>A</b>Agent 作品志</a>
+  <a class="brand" href="#today"><b>A</b>Agent 作品志</a>
   <label class="search"><input id="filter" type="search" placeholder="搜索作品或技术" aria-label="搜索作品或技术"><kbd> / </kbd></label>
-  <div id="switch"><button data-section="作品">作品 75</button><button data-section="经典">经典 40</button><button data-section="技术">技术 75</button></div>
+  <div id="switch"><button data-section="作品">作品</button><button data-section="经典">经典</button><button data-section="技术">技术</button></div>
   <div class="rankNav"><button id="ranking">GitHub 榜单</button><button id="gaps">缺图清单</button></div><button id="claudeIndex" onclick="claudeIndex11()">Claude Code · 新增 5 项</button><button id="labIndex" onclick="labIndex10()">往期技术 · 10 + 3 + 2</button><button id="agentDemos">▶ Agent 演示 · 10 项</button><button id="roadmap">技术路线与使用说明 ↗</button>
   <div class="nav-scroll">
     <div class="heading" id="catalogTitle">作品目录</div><nav id="catalog"></nav>
@@ -28,8 +28,11 @@
   <button id="refresh" title="立即检查更新">↻　检查更新</button><small id="status" role="status"></small>
 </aside>
 <div class="shell">
-<header><button id="menu" aria-label="项目菜单">☰</button><span id="crumb"></span><div class="grow"></div><button id="favorite">☆ 收藏</button><button id="theme">☾ 深夜模式</button></header>
-<div class="layout">
+<header><button id="menu" aria-label="项目菜单">☰</button><button id="todayHome">今日 15</button><span id="crumb"></span><div class="grow"></div><button id="favorite">☆ 收藏</button><button id="theme">☾ 深夜模式</button></header>
+<main id="today" hidden><div class="todayTitle"><h1>每日精选</h1><span id="todayDate"></span></div>
+<p>每天更新作品、经典、技术各 5 项。根据 Steam 评价、GitHub 热度、近期活跃度和原图质量筛选。</p>
+<div id="todayContent"></div><details><summary>选取与更新时间</summary><p>北京时间每天 07:17 开始更新。作品侧重近年热门游戏，经典选自四年前及更早的高评价作品，技术追踪活跃的 Agent 项目。自动筛选不等同于人工审美评审。图片缺失或来源受限时，从现有馆藏轮换补齐并标注。旧版全部内容仍在目录。</p></details></main>
+<div class="layout" hidden>
 <main>
   <div class="line"><h1 id="title"></h1><div class="grow"></div><button id="prev" aria-label="上一件">←</button><button id="next" aria-label="下一件">→</button></div>
   <p id="desc"></p>

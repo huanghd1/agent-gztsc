@@ -17,7 +17,7 @@ function link(text,url,download=true){
 function get(key,d){try{return JSON.parse(localStorage.getItem('atelier.'+key))??d}catch{return d}}
 function store(key,value){try{localStorage.setItem('atelier.'+key,JSON.stringify(value))}catch{}}
 let item,images=[],nextFrame,cleanup,ref,timer,version=0,studyIndex=0,useMethod=false;
-const menuOrder=[...edition9,...classics7,...projects.slice(9),...allWorks.slice(15),...allTech,...projects.slice(0,9)];
+const menuOrder=[...dailyNew,...edition9,...classics7,...projects.slice(9),...allWorks.slice(15),...allTech,...projects.slice(0,9)];
 let requestedMethod=null;
 let saved=get('saved',[]);
 const fields=['desc','stack','env','commands','steps','accept'];
@@ -85,7 +85,7 @@ function nav(){
   }
   $('#favorite').textContent=saved.includes(currentKey())?'★ 已收藏':'☆ 收藏';
 }
-function currentKey(){return item.cases?item.id+'/'+studyIndex:item.id}
+function currentKey(){if(!item)return "";return item.cases?item.id+'/'+studyIndex:item.id}
 function go(project){
   if($('#filter').value)$('#filter').value='';
   close();$('#sidebar').classList.remove('open');
@@ -120,7 +120,7 @@ for(const button of document.querySelectorAll('[data-section]')){
     $('#filter').value='';
     section=button.dataset.section;
     $('.nav-scroll').scrollTop=0;
-    const target=section==='作品'?allWorks[0]:section==='经典'?classics7[0]:allTech[0];
+    const target=todayGroups[kinds.indexOf(section)][0];
     if(matchMedia('(max-width:740px)').matches){nav();return}
     go(target);
   };
@@ -243,6 +243,7 @@ function playOriginal(){
   cleanup=()=>frame.remove();
 }
 async function select(){
+  $('#today').hidden=true;$('.layout').hidden=false;$('#favorite').hidden=false;
   const token=++version;
   stop();close();window.scrollTo(0,0);
   const [id,num]=location.hash.slice(1).split('/');
@@ -439,9 +440,17 @@ function showTime(){
   $('#status').title=Object.entries(feed.checks||{}).map(([url,state])=>url+' '+(state.ok?'✓':'缓存')).join('\n');
 }
 showTime();
-addEventListener('hashchange',select);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else sync()});
-addEventListener('online',()=>sync(true));
-setInterval(()=>sync(),600000);
+addEventListener('hashchange',routeToday);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else checkDaily()});
+addEventListener('online',checkDaily);
+async function checkDaily(){
+ if(document.hidden||!navigator.onLine||location.protocol==='file:')return;
+ try{const r=await fetch('date.json',{cache:'no-store'});if(r.ok&&(await r.json()).date>liveSlate.date){
+ if(!$('#today').hidden)location.reload();else $('#todayHome').textContent='今日更新 ↻';
+ }}catch{}
+}
+setInterval(checkDaily,900000);
 $('#agentDemos').onclick=demoLibrary;$('#ranking').onclick=ranking;$('#gaps').onclick=gaps;$('#roadmap').onclick=roadmap;
-select();renderFeed();sync();
+$('#todayHome').onclick=()=>{location.hash='today';dailyHome()};
+renderToday();nav();routeToday();renderFeed();
+

@@ -1,0 +1,75 @@
+name: Daily 5 + 5 + 5
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['picked.json']
+  schedule:
+    - cron: '17 23 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4 pillow
+      - name: Rank and collect original previews
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: timeout 700 python -u publish.py || python publish.py --offline
+      - name: Validate the daily gallery
+        run: node validate.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: selection-log
+          path: picked.json
+          retention-days: 2
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
+  remember:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: picked.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: selection-log
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add picked.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Remember published selections'
+            git push
+          fi
