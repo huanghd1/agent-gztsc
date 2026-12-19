@@ -26,11 +26,28 @@ function previewFile(p){
 function smallImage(src,tiny=false){
  const v=variants[src];return !v?src:tiny?v[0]:matchMedia('(max-width: 900px)').matches?v[1]:src;
 }
+const inlineCovers=new Map();
 function localImg(img,src,tiny=false){
+ const poster=inlineCovers.get(src);
+ if(poster){
+  img.src=poster;
+  if(!tiny){
+   const full=new Image();full.decoding='async';
+   full.onload=()=>{if(img.isConnected)img.src=full.src};
+   full.src=smallImage(src);
+  }
+  return img;
+ }
  img.decoding='async';img.onerror=()=>{img.onerror=null;img.src=src};img.src=smallImage(src,tiny);return img;
 }
 function renderToday(){
- const host=$('#todayContent');host.replaceChildren();
+ const host=$('#todayContent');
+ const covers=host.querySelectorAll('img[data-file]');
+ if(covers.length===15){
+  for(const im of covers)inlineCovers.set(im.dataset.file,im.src);
+  return;
+ }
+ host.replaceChildren();
  for(const [i,group] of todayGroups.entries()){
   const groupBox=el('section',null,'todayGroup');
   const heading=el('h3',kinds[i]+' · 05');

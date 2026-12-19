@@ -446,11 +446,11 @@ addEventListener('online',checkDaily);
 async function checkDaily(){
  if(document.hidden||!navigator.onLine||location.protocol==='file:')return;
  try{const r=await fetch('date.json',{cache:'no-store'});if(r.ok&&(await r.json()).date>liveSlate.date){
- if(!$('#today').hidden)location.reload();else $('#todayHome').textContent='今日更新 ↻';
+ if(!$('#today').hidden)location.reload();else {$('#todayHome').dataset.newDay='1';$('#todayHome').textContent='今日更新 ↻';}
  }}catch{}
 }
 setInterval(checkDaily,900000);
 $('#agentDemos').onclick=demoLibrary;$('#ranking').onclick=ranking;$('#gaps').onclick=gaps;$('#roadmap').onclick=roadmap;
-$('#todayHome').onclick=()=>{location.hash='today';dailyHome()};
+$('#todayHome').onclick=()=>{if($('#todayHome').dataset.newDay)return location.reload();location.hash='today';dailyHome()};
 renderToday();nav();routeToday();renderFeed();
 

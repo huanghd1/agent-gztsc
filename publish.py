@@ -50,7 +50,9 @@ def photo(u):
    if hx in hashes:return
    hashes.add(hx)
    p=out/(hx+'.webp');im.save(p,quality=84,method=3)
-   return [p.relative_to(root).as_posix(),u]
+   name=p.relative_to(root).as_posix()
+   im.thumbnail((330,230));im.save(p.with_name(p.stem+'-s.webp'),quality=74,method=2)
+   return [name,u]
  except Exception:return
 def games(classic):
  tag=rng.choice([1756,3964,4166,4191,1742,4145,1664,21,492])
@@ -131,5 +133,8 @@ if __name__=='__main__':
  history.write_text(json.dumps(seen,ensure_ascii=False,indent=1),'utf8')
  result=dict(date=date.isoformat(),items=items)
  (root/'today.js').write_text('const liveSlate='+json.dumps(result,ensure_ascii=False,separators=(',',':'))+';','utf8')
+ with (root/'mobile.js').open('a',encoding='utf8')as f:
+  extra={p:[p.replace('.webp','-s.webp'),p] for a in items for p,_ in a['media']}
+  f.write('\nObject.assign(variants,'+json.dumps(extra)+');')
  print('new',len(items))
 
