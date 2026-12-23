@@ -66,5 +66,22 @@
   "agno-agi/agno",
   "VectifyAI/PageIndex",
   "feder-cr/Jobs_Applier_AI_Agent"
+ ],
+ "2026-12-23": [
+  "3764200",
+  "4115450",
+  "2124490",
+  "1683150",
+  "1675830",
+  "787480",
+  "425580",
+  "1240210",
+  "206190",
+  "1713610",
+  "rocketride-org/rocketride-server",
+  "dapr/dapr",
+  "eclipse-theia/theia",
+  "microsoft/agent-lightning",
+  "HKUDS/DeepCode"
  ]
 }
