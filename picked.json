@@ -83,5 +83,19 @@
   "eclipse-theia/theia",
   "microsoft/agent-lightning",
   "HKUDS/DeepCode"
+ ],
+ "2026-12-24": [
+  "2001120",
+  "2702170",
+  "3862670",
+  "1696770",
+  "2721890",
+  "620",
+  "548430",
+  "227300",
+  "400",
+  "205100",
+  "OpenByteInc/QuantDinger",
+  "lsdefine/GenericAgent"
  ]
 }
